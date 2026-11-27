@@ -20,7 +20,7 @@ The source is in the dedicated local Git repository. No private GitHub remote wa
 | Signing | Verified Android Debug certificate |
 | SDK and ABIs | Minimum 24, target and compile 36. ARM64, ARMv7 and x86-64. |
 | Native checks | Debug APK 16 KB archive alignment and ELF LOAD alignment verified |
-| Internal AAB | `build/play-upload/work-hours-tracker-1.0.0-internal.aab`, 61445609 bytes, signed by the local APP-002 upload key. SHA-256 `7201ba0dfd387d505fa1a2b90091e0ab164bea5088980559801237bfa01cd3aa`. |
+| Internal AAB | `build/play-upload/work-hours-tracker-1.0.0-internal.aab`, 61522303 bytes, signed by the local APP-002 upload key. SHA-256 `686d2ac1836d20a61030730c982924e48809f231652fbea43d0c944829490b06`. The bundle-derived APK launched and loaded reports on Android API 36. |
 | Production AAB | Production ad and billing configuration and Console upload-key matching remain pending |
 | Automated QA | 16 Flutter tests, 6 Node verifier tests and 2 API 36 Android integration tests passed. Flutter analyzer clean. |
 | Manual QA | Airplane-mode tracking, app force-stop, active shift and paid break after reboot, Android backup/restore, timezone switch, and one successful Android CSV export through an official Google Test Ad exercised. |

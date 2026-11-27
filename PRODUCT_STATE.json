@@ -53,10 +53,11 @@
   "supportEmail": "support@englishbd.com",
   "internalTestingBundle": {
     "path": "build/play-upload/work-hours-tracker-1.0.0-internal.aab",
-    "bytes": 61445609,
-    "sha256": "7201ba0dfd387d505fa1a2b90091e0ab164bea5088980559801237bfa01cd3aa",
+    "bytes": 61522303,
+    "sha256": "686d2ac1836d20a61030730c982924e48809f231652fbea43d0c944829490b06",
     "versionCode": 1,
     "signed": true,
-    "playUploadStatus": "PENDING_AUTHENTICATED_CONSOLE_ACCESS"
+    "playUploadStatus": "PENDING_AUTHENTICATED_CONSOLE_ACCESS",
+    "emulatorSmokeTest": "PASSED"
   }
 }

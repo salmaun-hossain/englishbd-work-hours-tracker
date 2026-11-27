@@ -46,6 +46,7 @@ android {
     buildTypes {
         release {
             isDebuggable = false
+            proguardFile("proguard-rules.pro")
             manifestPlaceholders["admobAppId"] = releaseAdsAppId ?: sampleAdsAppId
             manifestPlaceholders["admobAutoInit"] = (!internalTesting).toString()
             if (hasSigning) signingConfig = signingConfigs.getByName("upload")
