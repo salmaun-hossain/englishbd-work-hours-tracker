@@ -14,7 +14,7 @@
 | 10 Database | PASSED | Host migration/transactions plus Android persistence |
 | 11 Exports | BLOCKED | Host PDF/CSV and sample rewarded Android CSV save passed. Native PDF/share and production entitlement verification pending. |
 | 12 Backup | PASSED | Native picker save/restore and encrypted host tests |
-| 13 Ads | BLOCKED | Production IDs, UMP and placement testing pending |
+| 13 Ads | BLOCKED | Home banner and interstitial IDs compiled into build 2. Account readiness and live serving unverified. |
 | 14 Billing | BLOCKED | Play product activation and purchase option pending |
 | 15 Verification | BLOCKED | Endpoint deployment, licensed purchases, restore and revocation pending |
 | 16 Independent QA | BLOCKED | Independent reviewer not available |

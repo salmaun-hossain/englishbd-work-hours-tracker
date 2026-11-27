@@ -178,16 +178,27 @@ class Home extends ConsumerWidget {
                                 unpaid,
                               );
                               if (viewReports && context.mounted) {
-                                unawaited(
-                                  workAds.showReportTransition(
-                                    mayShow: () =>
-                                        WidgetsBinding
-                                            .instance
-                                            .lifecycleState ==
-                                        AppLifecycleState.resumed,
-                                  ),
+                                await workAds.showReportTransition(
+                                  mayShow: () =>
+                                      context.mounted &&
+                                      router
+                                              .routeInformationProvider
+                                              .value
+                                              .uri
+                                              .path ==
+                                          '/' &&
+                                      WidgetsBinding.instance.lifecycleState ==
+                                          AppLifecycleState.resumed,
                                 );
-                                context.go('/reports');
+                                if (context.mounted &&
+                                    router
+                                            .routeInformationProvider
+                                            .value
+                                            .uri
+                                            .path ==
+                                        '/') {
+                                  context.go('/reports');
+                                }
                               }
                             }
                           },

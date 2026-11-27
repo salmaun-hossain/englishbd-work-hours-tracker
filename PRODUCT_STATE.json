@@ -2,7 +2,7 @@
   "product": "APP-002",
   "package": "com.englishbd.workhourstracker",
   "version": "1.0.0",
-  "code": 1,
+  "code": 2,
   "flutter": "3.50.1",
   "dart": "3.14.0",
   "targetSdk": 36,
@@ -59,5 +59,17 @@
     "signed": true,
     "playUploadStatus": "PENDING_AUTHENTICATED_CONSOLE_ACCESS",
     "emulatorSmokeTest": "PASSED"
+  },
+  "adsEnabledBundle": {
+    "path": "build/play-upload/work-hours-tracker-1.0.0-ads-build-2.aab",
+    "uploadZip": "build/play-upload/APP-002-Google-Play-ads-build-2.zip",
+    "versionCode": 2,
+    "sha256": "3a301e8ba553cdec6b67dbeba0b7c63b90dc339b900c487b9342c229375d8884",
+    "bytes": 63069718,
+    "signed": true,
+    "manifestAndAdUnitsVerified": true,
+    "offlineEmulatorSmokeTest": "PASSED",
+    "liveServingVerified": false,
+    "playUploadStatus": "NOT_UPLOADED"
   }
 }

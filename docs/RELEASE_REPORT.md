@@ -21,7 +21,8 @@ The source is in the dedicated local Git repository. No private GitHub remote wa
 | SDK and ABIs | Minimum 24, target and compile 36. ARM64, ARMv7 and x86-64. |
 | Native checks | Debug APK 16 KB archive alignment and ELF LOAD alignment verified |
 | Internal AAB | `build/play-upload/work-hours-tracker-1.0.0-internal.aab`, 61522303 bytes, signed by the local APP-002 upload key. SHA-256 `686d2ac1836d20a61030730c982924e48809f231652fbea43d0c944829490b06`. The bundle-derived APK launched and loaded reports on Android API 36. |
-| Production AAB | Production ad and billing configuration and Console upload-key matching remain pending |
+| Ads-enabled AAB | `build/play-upload/work-hours-tracker-1.0.0-ads-build-2.aab`, version code 2, 63069718 bytes. SHA-256 `3a301e8ba553cdec6b67dbeba0b7c63b90dc339b900c487b9342c229375d8884`. Signature, manifest, compiled AdMob IDs, 16 KB alignment, and offline startup and Reports verified on API 36. |
+| Production rollout | Console upload-key matching, public privacy URL, production account checks and live AdMob serving remain pending. |
 | Automated QA | 16 Flutter tests, 6 Node verifier tests and 2 API 36 Android integration tests passed. Flutter analyzer clean. |
 | Manual QA | Airplane-mode tracking, app force-stop, active shift and paid break after reboot, Android backup/restore, timezone switch, and one successful Android CSV export through an official Google Test Ad exercised. |
 | Performance | Scripted debug cold starts were above the proposed two-second threshold. Release-mode startup, Play download size and crash-free rate remain unmeasured. |
@@ -30,7 +31,7 @@ See [test evidence](TEST_REPORT.md) and [security findings](SECURITY_REPORT.md).
 
 ## Publishing and monetization
 
-- **AdMob**. Google UMP and five initial ad-placement code paths are implemented. Production app registration, verified IDs, app-ads.txt and readiness are pending.
+- **AdMob**. Google UMP and five initial ad-placement code paths are implemented. Build 2 embeds the supplied Android app ID, Home banner ID and session interstitial ID. Account readiness, app-ads.txt and live serving are unverified.
 - **Billing**. Play Billing 9.1.0 and the signed purchase verifier are implemented in source. The product, localized pricing offer, licensed purchases, refunds, restore and verified production deployment are pending.
 - **Store assets**. Play icon, adaptive launcher icon and feature graphic are available. Native captures and their dimensions are listed in the [asset inventory](../store-assets/README.md).
 - **Privacy**. Product-specific draft and Data Safety notes are ready for release review. Public support is support@englishbd.com. A public policy URL remains pending.

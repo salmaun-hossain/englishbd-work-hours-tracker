@@ -15,7 +15,7 @@
 | WHT-09 | VERIFIED | Combined weekly/daily thresholds, frozen rules and report boundary tests. |
 | WHT-10 | PARTIAL | Calendar and reports verified. PDF/CSV generation verified in host tests. Official test-ad reward saved one Android CSV. Native PDF/share and production access pending. |
 | WHT-11 | PARTIAL | Native backup and restore verified. Protected backup host tests passed. Notification delivery and selective-import/history work pending. |
-| WHT-12 | PARTIAL | UMP, adaptive banners, native report, session interstitial policy and rewarded export code. Production registration, app-ads.txt and readiness pending. |
+| WHT-12 | PARTIAL | UMP, adaptive banners, native report, session interstitial policy and rewarded export code. Build 2 includes the supplied banner and interstitial IDs. app-ads.txt and live readiness pending. |
 | WHT-13 | PARTIAL | Billing 9.1.0 dependency and one-time Pro UI. Play product and licensed tester validation pending. |
 | WHT-14 | PARTIAL | Play token verification and signed app-bound entitlement source. Live endpoint and scoped Google credentials pending. |
 | WHT-15 | PARTIAL | On-device opt-in diagnostics, draft privacy and Data Safety, dependency scans. Public policy and independent review pending. |
