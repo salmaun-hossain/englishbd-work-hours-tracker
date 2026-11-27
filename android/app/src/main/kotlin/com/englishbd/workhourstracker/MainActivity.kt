@@ -6,6 +6,8 @@ import android.os.Build
 import android.content.pm.PackageManager
 import android.content.Intent
 import android.content.ClipData
+import android.content.ActivityNotFoundException
+import android.net.Uri
 import androidx.core.content.FileProvider
 import java.io.File
 import java.util.UUID
@@ -23,6 +25,20 @@ class MainActivity : FlutterActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "englishbd.work_hours/privacy")
+            .setMethodCallHandler { call, result ->
+                if (call.method != "openPolicy") {
+                    result.notImplemented()
+                    return@setMethodCallHandler
+                }
+                val policy = Uri.parse("https://englishbd.com/privacy#work-hours-tracker")
+                try {
+                    startActivity(Intent(Intent.ACTION_VIEW, policy))
+                    result.success(null)
+                } catch (_: ActivityNotFoundException) {
+                    result.error("browser", "No browser is available.", null)
+                }
+            }
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "englishbd.work_hours/clock")
             .setMethodCallHandler { call, result ->
                 if (call.method == "sample") {

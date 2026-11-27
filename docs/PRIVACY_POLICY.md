@@ -3,7 +3,9 @@
 **App:** Work Hours Tracker
 **Publisher:** EnglishBD
 **Contact:** support@englishbd.com
-**Applies to:** Android app `com.englishbd.workhourstracker`, version 1.0.0 build 2
+**Applies to:** Android app `com.englishbd.workhourstracker`, version 1.0.0 build 3
+
+The public policy is prepared as a Work Hours Tracker section on the [shared EnglishBD privacy page](https://englishbd.com/privacy#work-hours-tracker). The update is awaiting [review and deployment](https://github.com/salmaun-hossain/englishbd/pull/67).
 
 ## Work records
 

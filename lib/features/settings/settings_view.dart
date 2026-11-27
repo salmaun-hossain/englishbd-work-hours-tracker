@@ -265,6 +265,24 @@ Future<void> showPrivacy(BuildContext context) => showDialog<void>(
     ),
     actions: [
       TextButton(
+        onPressed: () async {
+          try {
+            await const MethodChannel(
+              'englishbd.work_hours/privacy',
+            ).invokeMethod<void>('openPolicy');
+          } on PlatformException {
+            if (context.mounted) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(
+                  content: Text('Open englishbd.com/privacy in your browser.'),
+                ),
+              );
+            }
+          }
+        },
+        child: const Text('Privacy policy'),
+      ),
+      TextButton(
         onPressed: () => Navigator.pop(context),
         child: const Text('Close'),
       ),

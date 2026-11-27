@@ -21,8 +21,8 @@
 | WHT-15 | PARTIAL | On-device opt-in diagnostics, draft privacy and Data Safety, dependency scans. Public policy and independent review pending. |
 | WHT-16 | PARTIAL | 16 Flutter, 6 backend and 2 Android integration tests passed. Android offline, force-stop, reboot, timezone, native backup, offline test-ad failure and a successful Google test-ad CSV export were also exercised. Independent and physical-device QA remain pending. |
 | WHT-17 | ASSETS PREPARED | Store icon, launcher, feature graphic, eight phone screenshots, four tablet screenshots and listing draft. |
-| WHT-18 | BLOCKED | Signed internal AAB and upload pack are available under build/play-upload. Production configuration and authenticated Console/key validation pending. |
-| WHT-19 | BLOCKED | Internal/closed tracks and production eligibility need an authenticated publisher. |
+| WHT-18 | CANDIDATE READY | Signed build 3 validated locally. Store listing and assets saved in the authenticated Play Console. |
+| WHT-19 | PARTIAL | Production release form available to the EnglishBD organization account. Founder directed skipping the inactive Internal Testing track. |
 | WHT-20 | BLOCKED | Submission, review, public install and production monetization verification pending. |
 
 ## Resume
@@ -37,3 +37,9 @@ Run the local checks in README.md before modifying an artifact. The verified APK
 Created the APP-002 draft in EnglishBD’s organization account and saved the en-US listing, its icon and feature graphic, eight phone screenshots, and four tablet screenshots in each of two tablet groups. Saved Productivity, support contact, ads, Advertising ID, sign-in details, audience (18+), government, financial and health declarations. Play completed the content rating questionnaire. The Data safety draft is filled and awaiting the app-specific public privacy-policy URL.
 
 Play accepted ads-enabled build 2 in the Internal Testing draft. The track remains inactive with no testers selected. Play did not confirm a rollout after the publish action. No public submission was made.
+
+## Direct Production checkpoint
+
+The founder selected the Production track and asked to skip Internal Testing rollout. Play accepted signed build 3 in Production and saved release 1.0.0 (3) and worldwide targeting (178 entries including Rest of World) in Publishing overview. No changes were submitted for review. Build 3 adds the shared privacy-policy link under Settings → Privacy. Flutter analysis and all 16 host tests passed. On the Android API 36 emulator, tapping the link dispatched the expected HTTPS URL to Chrome. Bundle validation confirmed target SDK 36 and 16 KB alignment.
+
+The Work Hours Tracker section is ready for review in [EnglishBD PR #67](https://github.com/salmaun-hossain/englishbd/pull/67). The public page still needs deployment before the Play privacy declaration and Data safety submission. Independent release validation remains pending. Play saved englishbd.com as the store contact website. Its public app-ads.txt already lists the APP-002 AdMob publisher.

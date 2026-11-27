@@ -22,6 +22,7 @@ The source is in the dedicated local Git repository. No private GitHub remote wa
 | Native checks | Debug APK 16 KB archive alignment and ELF LOAD alignment verified |
 | Internal AAB | `build/play-upload/work-hours-tracker-1.0.0-internal.aab`, 61522303 bytes, signed by the local APP-002 upload key. SHA-256 `686d2ac1836d20a61030730c982924e48809f231652fbea43d0c944829490b06`. The bundle-derived APK launched and loaded reports on Android API 36. |
 | Ads-enabled AAB | `build/play-upload/work-hours-tracker-1.0.0-ads-build-2.aab`, version code 2, 63069718 bytes. SHA-256 `3a301e8ba553cdec6b67dbeba0b7c63b90dc339b900c487b9342c229375d8884`. Signature, manifest, compiled AdMob IDs, 16 KB alignment, and offline startup and Reports verified on API 36. |
+| Production candidate | `build/play-upload/work-hours-tracker-1.0.0-ads-build-3.aab`, version code 3, 63071085 bytes. SHA-256 `6198efe738b4a8f4c59e4e239d81385bdff1b8c4885c87f571179e0d4ce10753`. Includes the shared privacy-policy link in Settings. Signature, bundle structure, target SDK 36 and 16 KB alignment verified. |
 | Production rollout | Console upload-key matching, public privacy URL, production account checks and live AdMob serving remain pending. |
 | Automated QA | 16 Flutter tests, 6 Node verifier tests and 2 API 36 Android integration tests passed. Flutter analyzer clean. |
 | Manual QA | Airplane-mode tracking, app force-stop, active shift and paid break after reboot, Android backup/restore, timezone switch, and one successful Android CSV export through an official Google Test Ad exercised. |

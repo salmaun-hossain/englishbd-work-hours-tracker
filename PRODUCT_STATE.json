@@ -2,7 +2,7 @@
   "product": "APP-002",
   "package": "com.englishbd.workhourstracker",
   "version": "1.0.0",
-  "code": 2,
+  "code": 3,
   "flutter": "3.50.1",
   "dart": "3.14.0",
   "targetSdk": 36,
@@ -76,9 +76,25 @@
     "appId": "4973625911880424988",
     "dashboard": "https://play.google.com/console/u/0/developers/7289054125272371933/app/4973625911880424988/app-dashboard",
     "defaultListing": "SAVED_AWAITING_REVIEW",
-    "internalTesting": "DRAFT_PENDING_TESTERS",
+    "internalTesting": "INACTIVE_DRAFT_ROLLOUT_SKIPPED_BY_FOUNDER",
     "contentRating": "QUESTIONNAIRE_COMPLETED",
     "dataSafety": "DRAFT_PENDING_PRIVACY_POLICY_URL",
-    "publicRelease": "NOT_SUBMITTED"
+    "publicRelease": "PRODUCTION_SAVED_NOT_SUBMITTED",
+    "productionCountriesAndRegions": 178,
+    "storeContactWebsite": "https://englishbd.com"
+  },
+  "productionCandidate": {
+    "path": "build/play-upload/work-hours-tracker-1.0.0-ads-build-3.aab",
+    "versionCode": 3,
+    "bytes": 63071085,
+    "sha256": "6198efe738b4a8f4c59e4e239d81385bdff1b8c4885c87f571179e0d4ce10753",
+    "signed": true,
+    "privacyLinkIntentVerifiedOnAndroid": true,
+    "playUploadStatus": "ACCEPTED_AND_SAVED_IN_PUBLISHING_OVERVIEW"
+  },
+  "sharedPrivacyPolicy": {
+    "url": "https://englishbd.com/privacy",
+    "review": "https://github.com/salmaun-hossain/englishbd/pull/67",
+    "status": "PENDING_REVIEW_AND_DEPLOYMENT"
   }
 }
