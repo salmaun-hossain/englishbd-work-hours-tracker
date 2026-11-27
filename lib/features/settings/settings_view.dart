@@ -39,16 +39,14 @@ class Settings extends ConsumerWidget {
         ListTile(
           leading: const Icon(Icons.backup_outlined),
           title: const Text('Backup and restore'),
-          onTap: () => Navigator.push(
-            context,
+          onTap: () => Navigator.of(context, rootNavigator: true).push(
             MaterialPageRoute<void>(builder: (_) => const BackupSettings()),
           ),
         ),
         ListTile(
           leading: const Icon(Icons.notifications_outlined),
           title: const Text('Reminders'),
-          onTap: () => Navigator.push(
-            context,
+          onTap: () => Navigator.of(context, rootNavigator: true).push(
             MaterialPageRoute<void>(builder: (_) => const ReminderSettings()),
           ),
         ),
@@ -58,13 +56,13 @@ class Settings extends ConsumerWidget {
             title: const Text('Work Hours Tracker Pro'),
             onTap: () => showPremium(context),
           ),
-        if (ExportAds.enabled)
+        if (WorkAds.hasAny)
           ListTile(
             leading: const Icon(Icons.privacy_tip_outlined),
             title: const Text('Ad privacy options'),
             onTap: () async {
               try {
-                await exportAds.privacyOptions();
+                await workAds.privacyOptions();
               } catch (_) {
                 if (context.mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(
@@ -79,16 +77,65 @@ class Settings extends ConsumerWidget {
         ListTile(
           leading: const Icon(Icons.work_outline),
           title: const Text('Jobs and hourly rates'),
-          onTap: () => Navigator.push(
+          onTap: () => Navigator.of(
             context,
-            MaterialPageRoute<void>(builder: (_) => const JobsPage()),
-          ),
+            rootNavigator: true,
+          ).push(MaterialPageRoute<void>(builder: (_) => const JobsPage())),
         ),
         ListTile(
           leading: const Icon(Icons.privacy_tip_outlined),
           title: const Text('Privacy'),
           onTap: () => showPrivacy(context),
         ),
+        for (final (key, label, options) in const [
+          (
+            'time_format',
+            'Time format',
+            {'system': 'System default', '12': '12-hour', '24': '24-hour'},
+          ),
+          (
+            'date_format',
+            'Date format',
+            {
+              'system': 'Nov 28, 2026',
+              'iso': '2026-11-28',
+              'day_first': '28 Nov 2026',
+            },
+          ),
+        ])
+          ListTile(
+            leading: const Icon(Icons.language_outlined),
+            title: Text(label),
+            subtitle: Text(
+              options[(key == 'time_format'
+                          ? ref.watch(regionalPreferences).value?.time
+                          : ref.watch(regionalPreferences).value?.date) ??
+                      'system'] ??
+                  options['system']!,
+            ),
+            onTap: () async {
+              final value = await showDialog<String>(
+                context: context,
+                builder: (context) => SimpleDialog(
+                  title: Text(label),
+                  children: [
+                    for (final option in options.entries)
+                      SimpleDialogOption(
+                        onPressed: () => Navigator.pop(context, option.key),
+                        child: Text(option.value),
+                      ),
+                  ],
+                ),
+              );
+              if (value != null && context.mounted) {
+                await perform(
+                  context,
+                  ref,
+                  (store) => store.setPreference(key, value),
+                );
+              }
+            },
+          ),
         ListTile(
           leading: const Icon(Icons.date_range_outlined),
           title: const Text('Week starts on'),
@@ -204,7 +251,7 @@ Future<void> showPrivacy(BuildContext context) => showDialog<void>(
                 'Purchase verification sends the Play purchase token and an app-specific installation identifier to the verification service.',
               ),
             ),
-          if (ExportAds.enabled)
+          if (WorkAds.hasAny)
             const Padding(
               padding: EdgeInsets.only(top: 12),
               child: Text(

@@ -2,10 +2,10 @@ part of '../../main.dart';
 
 void showPremium(BuildContext context) {
   unawaited(purchases.load());
-  Navigator.push(
+  Navigator.of(
     context,
-    MaterialPageRoute<void>(builder: (_) => const PremiumScreen()),
-  );
+    rootNavigator: true,
+  ).push(MaterialPageRoute<void>(builder: (_) => const PremiumScreen()));
 }
 
 class PremiumScreen extends StatelessWidget {

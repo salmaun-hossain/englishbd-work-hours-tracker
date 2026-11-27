@@ -64,6 +64,26 @@ class _CalendarViewState extends ConsumerState<CalendarView> {
                   ),
                 ],
               ),
+              Row(
+                children: [
+                  for (var column = 0; column < 7; column++)
+                    Expanded(
+                      child: Text(
+                        const [
+                          'Mo',
+                          'Tu',
+                          'We',
+                          'Th',
+                          'Fr',
+                          'Sa',
+                          'Su',
+                        ][(data.weekStart + column - 1) % 7],
+                        textAlign: TextAlign.center,
+                        style: Theme.of(context).textTheme.labelSmall,
+                      ),
+                    ),
+                ],
+              ),
               for (
                 var index = 0;
                 index < (count + (first.weekday - data.weekStart + 7) % 7) / 7;
@@ -89,7 +109,7 @@ class _CalendarViewState extends ConsumerState<CalendarView> {
                 ),
               const SizedBox(height: 24),
               Text(
-                DateFormat.yMMMd().format(selected),
+                RegionalDates.format(context).format(selected),
                 style: Theme.of(context).textTheme.titleLarge,
               ),
               if (shifts.isEmpty)
@@ -105,6 +125,8 @@ class _CalendarViewState extends ConsumerState<CalendarView> {
                   date: selected,
                 ),
               ),
+              if (data.completed.isNotEmpty && data.active == null)
+                const WorkBanner(history: true),
             ],
           );
         },
@@ -129,7 +151,7 @@ class _CalendarViewState extends ConsumerState<CalendarView> {
       selected: date == selected,
       child: IconButton(
         tooltip:
-            '${DateFormat.yMMMd().format(date)}${marked ? ', work recorded' : ''}',
+            '${RegionalDates.format(context).format(date)}${marked ? ', work recorded' : ''}',
         isSelected: date == selected,
         onPressed: () => setState(() => selected = date),
         icon: Column(

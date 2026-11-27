@@ -13,7 +13,7 @@ class ShiftTile extends StatelessWidget {
       contentPadding: EdgeInsets.zero,
       leading: const Icon(Icons.work_history_outlined),
       title: Text(row['job_name'] as String),
-      subtitle: Text(DateFormat('MMM d, y · jm').format(time)),
+      subtitle: Text(shiftTime(context, time)),
       trailing: Text(
         durationLabel((row['ended'] as int) - (row['started'] as int)),
       ),
@@ -34,7 +34,7 @@ void openEntry(
   RecordRow? row,
   DateTime? date,
 }) {
-  Navigator.of(context).push(
+  Navigator.of(context, rootNavigator: true).push(
     MaterialPageRoute<void>(
       builder: (_) => Entry(job: job, zone: zone, row: row, date: date),
     ),
@@ -209,7 +209,6 @@ class _EntryState extends ConsumerState<Entry> {
   @override
   Widget build(BuildContext context) {
     final id = widget.row?['id'] as int?;
-    final date = DateFormat('MMM d, y · jm');
     return Scaffold(
       appBar: AppBar(
         title: Text(id == null ? 'Manual entry' : 'Shift details'),
@@ -246,7 +245,7 @@ class _EntryState extends ConsumerState<Entry> {
           ])
             ListTile(
               title: Text(label),
-              subtitle: Text(date.format(value)),
+              subtitle: Text(shiftTime(context, value)),
               trailing: const Icon(Icons.edit_calendar_outlined),
               onTap: () async {
                 final picked = await pick(value);
@@ -304,6 +303,7 @@ class _EntryState extends ConsumerState<Entry> {
                     );
                     if (!context.mounted) return;
                     if (success) {
+                      workAds.completedWorkAction();
                       Navigator.pop(context);
                     } else {
                       setState(() => saving = false);

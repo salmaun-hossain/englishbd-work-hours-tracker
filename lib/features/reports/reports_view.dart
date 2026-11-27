@@ -189,7 +189,7 @@ class _ReportsState extends ConsumerState<Reports> {
             ),
             Flexible(
               child: Text(
-                '${DateFormat.yMMMd().format(from)} – ${DateFormat.yMMMd().format(to.subtract(const Duration(milliseconds: 1)))}',
+                '${RegionalDates.format(context).format(from)} – ${RegionalDates.format(context).format(to.subtract(const Duration(milliseconds: 1)))}',
                 textAlign: TextAlign.center,
               ),
             ),
@@ -274,6 +274,7 @@ class _ReportsState extends ConsumerState<Reports> {
             for (final line in report) line.session['id']: line.session,
           }.values)
             ShiftTile(row: row),
+          if (snapshot.active == null) const NativeReportAd(),
         ],
       ],
     );
@@ -368,7 +369,7 @@ class _ReportExportState extends ConsumerState<ReportExport> {
     setState(() => busy = true);
     try {
       if (!purchases.premium && !reward) {
-        if (!ExportAds.enabled || snapshot.active || purchases.initializing) {
+        if (!WorkAds.enabled || snapshot.active || purchases.initializing) {
           return;
         }
         final consent = await showDialog<bool>(
@@ -391,7 +392,7 @@ class _ReportExportState extends ConsumerState<ReportExport> {
           ),
         );
         if (consent != true || !mounted) return;
-        reward = await exportAds.show(
+        reward = await workAds.show(
           mayShow: () async =>
               mounted &&
               !widget.active &&
@@ -460,7 +461,7 @@ class _ReportExportState extends ConsumerState<ReportExport> {
       final canExport =
           purchases.premium ||
           reward ||
-          (ExportAds.enabled && !widget.active && !purchases.initializing);
+          (WorkAds.enabled && !widget.active && !purchases.initializing);
       return Wrap(
         spacing: 8,
         children: [

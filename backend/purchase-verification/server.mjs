@@ -27,7 +27,7 @@ async function readBody(request) {
   }
 }
 
-createServer(async (request, response) => {
+createServer({ requestTimeout: 15000, headersTimeout: 10000 }, async (request, response) => {
   if (request.method !== 'POST' || request.url !== '/v1/verify') return reply(response, 404, {});
   const body = await readBody(request);
   if (!body || typeof body.token !== 'string' || !/^[\w.~-]{8,4096}$/.test(body.token) ||

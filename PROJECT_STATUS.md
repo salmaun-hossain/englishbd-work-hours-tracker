@@ -1,20 +1,32 @@
 # APP-002 status
 
-**Development checkpoint · Release NO-GO**
+**Verified Android development build · release NO-GO**
 
-| Milestones | Status | Evidence |
+| Milestone | Status | Evidence |
 | --- | --- | --- |
-| WHT-01 | BLOCKED | macOS arm64 14.5, 8 GiB RAM, ~70 GiB free at audit. Flutter 3.50.1/Dart 3.14.0 and Zulu 21.0.6 verified. Founder authorized the Android SDK license. API 36 build and emulator installation underway. |
-| WHT-02–03 | IMPLEMENTED | PRD, market notes, architecture and Material 3 app shell. Founder delegated the teal palette. |
-| WHT-04–10 | IMPLEMENTED · DEVICE QA PENDING | SQLite lifecycle, timer, paid/unpaid breaks, manual changes, job snapshots, calendar, earnings, overtime, reports and local PDF/CSV save/share flows. |
-| WHT-11 | PARTIAL | Backup and transactional recovery, daily and weekly local reminders. Password-protected backup and long-shift schedules implemented. Device verification pending. |
-| WHT-12 | PARTIAL | Rewarded export with UMP, separate official test unit, premium suppression. Other placements and AdMob Console verification pending. |
-| WHT-13–14 | PARTIAL | Billing 9.1.0 transitive SDK, non-consumable UI and signed entitlement verifier source. Endpoint, Play product and tester validation pending. |
-| WHT-15 | PARTIAL | On-device opt-in diagnostics, draft disclosures and privacy controls. Independent audit and public policy URL pending. |
-| WHT-16 | BLOCKED | Host analysis and tests can run. Android lifecycle, offline, native build, device matrix and independent validation outstanding. |
-| WHT-17 | PARTIAL | Launcher, Play icon, feature graphic and listing draft. Real phone/tablet screenshots pending. |
-| WHT-18–20 | BLOCKED | Production credentials, Console authorization, signing, testing tracks, submission and live verification pending. |
+| WHT-01 | VERIFIED | macOS arm64 14.5, 8 GiB RAM. Flutter 3.50.1, Dart 3.14.0, Zulu 21.0.6, Gradle 9.5.0, SDK 36, NDK 28.2 and CMake 3.22.1. Founder authorized SDK license. The Pixel 6 API 36 Google Play emulator ran and ADB connected. |
+| WHT-02 | IMPLEMENTED | PRD and architecture plus 10 public Play competitor listings. |
+| WHT-03 | VERIFIED | Founder delegated palette. Material 3 app shell, teal branding, theme settings and dark/large-text tests. |
+| WHT-04 | VERIFIED | SQLite schema 3, transactional state transitions, migration test, and Android reopen test. |
+| WHT-05 | VERIFIED | Clock-in, live timer, clock-out, process-death recovery and device reboot verified on Android. |
+| WHT-06 | VERIFIED | Paid and unpaid breaks, manual create/edit/delete and transition validation. Android process-death recovery preserved an open break. |
+| WHT-07 | IMPLEMENTED | Job profiles, rates, currency, archiving and historical pay snapshots. Real Pro entitlement tests pending. |
+| WHT-08 | VERIFIED | Exact estimated gross earnings, including the USD 950 test and mixed-currency reporting. |
+| WHT-09 | VERIFIED | Combined weekly/daily thresholds, frozen rules and report boundary tests. |
+| WHT-10 | PARTIAL | Calendar and reports verified. PDF/CSV generation verified in host tests. Official test-ad reward saved one Android CSV. Native PDF/share and production access pending. |
+| WHT-11 | PARTIAL | Native backup and restore verified. Protected backup host tests passed. Notification delivery and selective-import/history work pending. |
+| WHT-12 | PARTIAL | UMP, adaptive banners, native report, session interstitial policy and rewarded export code. Production registration, app-ads.txt and readiness pending. |
+| WHT-13 | PARTIAL | Billing 9.1.0 dependency and one-time Pro UI. Play product and licensed tester validation pending. |
+| WHT-14 | PARTIAL | Play token verification and signed app-bound entitlement source. Live endpoint and scoped Google credentials pending. |
+| WHT-15 | PARTIAL | On-device opt-in diagnostics, draft privacy and Data Safety, dependency scans. Public policy and independent review pending. |
+| WHT-16 | PARTIAL | 16 Flutter, 6 backend and 2 Android integration tests passed. Android offline, force-stop, reboot, timezone, native backup, offline test-ad failure and a successful Google test-ad CSV export were also exercised. Independent and physical-device QA remain pending. |
+| WHT-17 | ASSETS PREPARED | Store icon, launcher, feature graphic, eight phone screenshots, four tablet screenshots and listing draft. |
+| WHT-18 | BLOCKED | Debug APK inspected and verified. Production upload key, signed AAB and verified Console scope pending. |
+| WHT-19 | BLOCKED | Internal/closed tracks and production eligibility need an authenticated publisher. |
+| WHT-20 | BLOCKED | Submission, review, public install and production monetization verification pending. |
 
-No APP-001 architecture was available in the workspace or matched the connected GitHub repository lookup. The local repository is dedicated to APP-002. The connected GitHub account returned a 404 for the proposed repository and does not expose repository creation. No authenticated CLI credential was available. The local checkpoint can be pushed after a dedicated private repository is provisioned or write-capable GitHub authentication is connected.
+## Resume
 
-Resume with the workflow in README.md and docs/RELEASE_CHECKLIST.md. Finish the API 36 build and ARM64 emulator installation, then rerun native build and device integration. Verify the Play and AdMob account roles before touching remote product configuration.
+The approved APP-001 reference was unavailable. APP-002 changes are in this dedicated local repository. The connected GitHub account returned a 404 for the proposed repository and has no repository-creation capability. Provision the dedicated private remote through authorized GitHub access.
+
+Run the local checks in README.md before modifying an artifact. The verified APK and checksums are in docs/RELEASE_REPORT.md. Use docs/RELEASE_CHECKLIST.md for the formal release gates. The browser was opened to Play Console and AdMob for founder authentication. The support email is support@englishbd.com. No scoped authenticated Console role, production ad identifiers, billing settings, signed upload credentials or public privacy URL have been verified.

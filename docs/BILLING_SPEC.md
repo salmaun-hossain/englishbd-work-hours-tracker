@@ -1,3 +1,5 @@
-# Billing
+# Play Billing
 
-The proposed non-consumable is work_hours_tracker_pro_lifetime. The UI must read the localized price from Play. Production requires a Play Billing 8 or 9 client, an activated Play product, verified purchase state via Android Publisher API, idempotent acknowledgement, and secure offline entitlement storage. Acknowledgement and revocation require real Play testing. Client and backend integration are pending.
+APP-002 uses the one-time non-consumable product work_hours_tracker_pro_lifetime. The Android purchase dependency resolves Billing 9.1.0. The paywall uses Play's localized price. Pending or cancelled orders do not grant Pro. The app verifies purchased and restored tokens against its configured HTTPS service. The service requests purchase status from Android Publisher API, matches the package and product, acknowledges successful orders, and issues a signed 30-day grant. The app binds cached grants to an install identifier and token digest. Foreground reconciliation refreshes grants and removes revoked purchases. Short outages preserve an unexpired verified grant.
+
+Production endpoint, service account, product, purchase option, pricing, and license testers need authenticated setup. Validate acknowledgements, duplicate notifications, refund, revocation, restore and offline expiry in an internal Play track before submitting. [Play Billing deadlines](https://developer.android.com/google/play/billing/deprecation-faq) and [purchase states](https://developers.google.com/android-publisher/api-ref/rest/v3/purchases.productsv2).

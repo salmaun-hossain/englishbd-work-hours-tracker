@@ -8,23 +8,23 @@
   "targetSdk": 36,
   "minSdk": 24,
   "milestones": {
-    "WHT-01": "BLOCKED",
+    "WHT-01": "VERIFIED",
     "WHT-02": "IMPLEMENTED",
-    "WHT-03": "IMPLEMENTED",
-    "WHT-04": "DEVICE_QA_PENDING",
-    "WHT-05": "DEVICE_QA_PENDING",
-    "WHT-06": "DEVICE_QA_PENDING",
-    "WHT-07": "DEVICE_QA_PENDING",
-    "WHT-08": "DEVICE_QA_PENDING",
-    "WHT-09": "DEVICE_QA_PENDING",
-    "WHT-10": "DEVICE_QA_PENDING",
+    "WHT-03": "VERIFIED",
+    "WHT-04": "VERIFIED",
+    "WHT-05": "VERIFIED",
+    "WHT-06": "VERIFIED",
+    "WHT-07": "IMPLEMENTED",
+    "WHT-08": "VERIFIED",
+    "WHT-09": "VERIFIED",
+    "WHT-10": "PARTIAL",
     "WHT-11": "PARTIAL",
     "WHT-12": "PARTIAL",
     "WHT-13": "PARTIAL",
     "WHT-14": "PARTIAL",
     "WHT-15": "PARTIAL",
-    "WHT-16": "BLOCKED",
-    "WHT-17": "PARTIAL",
+    "WHT-16": "PARTIAL",
+    "WHT-17": "ASSETS_PREPARED",
     "WHT-18": "BLOCKED",
     "WHT-19": "BLOCKED",
     "WHT-20": "BLOCKED"
@@ -34,5 +34,21 @@
   "releaseArtifact": null,
   "submission": null,
   "publicationUrl": null,
-  "monetizationVerified": false
+  "monetizationVerified": false,
+  "debugApk": {
+    "path": "build/verified/work-hours-tracker-1.0.0-debug.apk",
+    "bytes": 231138670,
+    "sha256": "a2f33890e5a8565536f1ebd59bbfca76720e63a4d90118ccd8fb9e3158427726",
+    "signing": "ANDROID_DEBUG"
+  },
+  "testsPassed": {
+    "flutterHost": 16,
+    "nodeVerifier": 6,
+    "androidIntegration": 2
+  },
+  "storeAssets": {
+    "phoneScreenshots": 8,
+    "tabletScreenshots": 4
+  },
+  "supportEmail": "support@englishbd.com"
 }

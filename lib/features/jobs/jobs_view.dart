@@ -50,10 +50,10 @@ class JobsPage extends ConsumerWidget {
   );
 
   void open(BuildContext context, [RecordRow? job]) {
-    Navigator.push(
+    Navigator.of(
       context,
-      MaterialPageRoute<void>(builder: (_) => JobSettings(job: job)),
-    );
+      rootNavigator: true,
+    ).push(MaterialPageRoute<void>(builder: (_) => JobSettings(job: job)));
   }
 }
 

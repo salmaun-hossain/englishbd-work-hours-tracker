@@ -12,3 +12,7 @@ android/key.properties
 *.iml
 
 node_modules/
+
+.wht-app002-release-lock/
+
+.kotlin/

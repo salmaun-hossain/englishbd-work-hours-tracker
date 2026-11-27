@@ -351,17 +351,24 @@ class WorkStore {
     await tx.update('breaks', {'ended': now}, where: 'id = ?', whereArgs: [id]);
   }
 
-  Future<void> clockOut(int now, {int? expectedSession}) =>
-      database.transaction((tx) async {
-        final shift = await _requireActive(tx, now, expectedSession);
-        if (shift['break_id'] != null) await _closeBreak(tx, shift, now);
-        await tx.update(
-          'sessions',
-          {'ended': now},
-          where: 'id = ?',
-          whereArgs: [shift['id']],
-        );
-      });
+  Future<int> clockOut(
+    int now, {
+    int? expectedSession,
+  }) => database.transaction((tx) async {
+    final shift = await _requireActive(tx, now, expectedSession);
+    if (shift['break_id'] != null) await _closeBreak(tx, shift, now);
+    await tx.update(
+      'sessions',
+      {'ended': now},
+      where: 'id = ?',
+      whereArgs: [shift['id']],
+    );
+    final deduction = await tx.rawQuery(
+      'SELECT COALESCE(SUM(ended - started), 0) AS unpaid FROM breaks WHERE session = ? AND paid = 0',
+      [shift['id']],
+    );
+    return deduction.single['unpaid'] as int;
+  });
 
   Future<void> saveManual({
     int? id,

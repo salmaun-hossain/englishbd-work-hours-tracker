@@ -157,26 +157,38 @@ class Home extends ConsumerWidget {
                             }
                             if (end == null || !context.mounted) return;
                             final endTime = end;
-                            final saved = await perform(
-                              context,
-                              ref,
-                              (store) => store.clockOut(
+                            var unpaid = 0;
+                            final saved = await perform(context, ref, (
+                              store,
+                            ) async {
+                              unpaid = await store.clockOut(
                                 endTime,
                                 expectedSession: active['id'] as int,
-                              ),
-                            );
+                              );
+                            });
                             if (saved) unawaited(syncReminderShift(null));
                             if (saved && context.mounted) {
                               ref
                                   .read(diagnosticsProvider)
                                   ?.record(DiagnosticEvent.clockOut);
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                  content: Text(
-                                    'Shift saved to your calendar.',
-                                  ),
-                                ),
+                              workAds.completedWorkAction();
+                              final viewReports = await showShiftSummary(
+                                context,
+                                endTime - (active['started'] as int),
+                                unpaid,
                               );
+                              if (viewReports && context.mounted) {
+                                unawaited(
+                                  workAds.showReportTransition(
+                                    mayShow: () =>
+                                        WidgetsBinding
+                                            .instance
+                                            .lifecycleState ==
+                                        AppLifecycleState.resumed,
+                                  ),
+                                );
+                                context.go('/reports');
+                              }
                             }
                           },
                         ),
@@ -264,6 +276,8 @@ class Home extends ConsumerWidget {
                 ),
               for (final row in data.completed.reversed.take(5))
                 ShiftTile(row: row),
+              if (data.completed.isNotEmpty && active == null)
+                const WorkBanner(history: false),
             ],
           );
         },
@@ -278,16 +292,33 @@ class LiveDuration extends StatefulWidget {
   State<LiveDuration> createState() => _LiveDurationState();
 }
 
-class _LiveDurationState extends State<LiveDuration> {
+class _LiveDurationState extends State<LiveDuration>
+    with WidgetsBindingObserver {
   Timer? _timer;
   String _label = '00:00:00';
 
   @override
   void initState() {
     super.initState();
-    _tick();
-    _timer = Timer.periodic(const Duration(seconds: 1), (_) => _tick());
+    WidgetsBinding.instance.addObserver(this);
+    _refreshTicker();
   }
+
+  void _refreshTicker() {
+    _timer?.cancel();
+    final appState = WidgetsBinding.instance.lifecycleState;
+    if (appState != null && appState != AppLifecycleState.resumed) return;
+    unawaited(_tick());
+    if (widget.shift != null) {
+      _timer = Timer.periodic(
+        const Duration(seconds: 1),
+        (_) => unawaited(_tick()),
+      );
+    }
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) => _refreshTicker();
 
   Future<void> _tick() async {
     final shift = widget.shift;
@@ -310,11 +341,12 @@ class _LiveDurationState extends State<LiveDuration> {
   @override
   void didUpdateWidget(covariant LiveDuration oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (!identical(oldWidget.shift, widget.shift)) _tick();
+    if (!identical(oldWidget.shift, widget.shift)) _refreshTicker();
   }
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _timer?.cancel();
     super.dispose();
   }
@@ -326,3 +358,45 @@ class _LiveDurationState extends State<LiveDuration> {
     semanticsLabel: 'Elapsed shift time $_label',
   );
 }
+
+Future<bool> showShiftSummary(
+  BuildContext context,
+  int elapsed,
+  int unpaid,
+) async =>
+    await showModalBottomSheet<bool>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (context) => SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                'Shift saved',
+                style: Theme.of(context).textTheme.headlineSmall,
+              ),
+              const SizedBox(height: 12),
+              Text('Elapsed ${durationLabel(elapsed, seconds: true)}'),
+              Text('Unpaid break ${durationLabel(unpaid, seconds: true)}'),
+              Text(
+                'Paid time ${durationLabel(elapsed - unpaid, seconds: true)}',
+              ),
+              const SizedBox(height: 16),
+              FilledButton(
+                onPressed: () => Navigator.pop(context, false),
+                child: const Text('Done'),
+              ),
+              OutlinedButton(
+                onPressed: () => Navigator.pop(context, true),
+                child: const Text('View reports'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    ) ??
+    false;

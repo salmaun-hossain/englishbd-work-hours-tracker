@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:intl/intl.dart';
+import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pdf;
 import 'package:timezone/timezone.dart' as tz;
 
@@ -33,9 +34,15 @@ const columns = [
 ];
 
 List<List<String>> rowsForExport(List<ReportLine> report, tz.Location zone) {
-  final date = DateFormat('yyyy-MM-dd HH:mm:ss z');
-  String timestamp(int instant) =>
-      date.format(tz.TZDateTime.fromMillisecondsSinceEpoch(zone, instant));
+  final date = DateFormat("yyyy-MM-dd'T'HH:mm:ss");
+  String timestamp(int instant) {
+    final local = tz.TZDateTime.fromMillisecondsSinceEpoch(zone, instant);
+    final offset = local.timeZoneOffset.inMinutes;
+    final hours = (offset.abs() ~/ 60).toString().padLeft(2, '0');
+    final minutes = (offset.abs() % 60).toString().padLeft(2, '0');
+    return '${date.format(local)}${offset < 0 ? '-' : '+'}$hours:$minutes';
+  }
+
   String minutes(int ms) => (ms / 60000).toStringAsFixed(3);
   return [
     for (final line in report)
@@ -81,6 +88,7 @@ Future<Uint8List> timesheetPdf({
   String safe(String value) => value.replaceAll(RegExp(r'[^\x20-\x7e]'), '?');
   document.addPage(
     pdf.MultiPage(
+      pageFormat: PdfPageFormat.a4.landscape,
       maxPages: 1000,
       build: (_) => [
         pdf.Header(level: 0, text: safe(title)),

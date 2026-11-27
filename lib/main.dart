@@ -15,6 +15,8 @@ import 'features/backup/backup_encryption.dart';
 import 'features/reminders/reminder_settings.dart';
 import 'features/reports/export.dart';
 import 'core/monetization/ads.dart';
+import 'core/monetization/banner.dart';
+import 'core/monetization/native_report_ad.dart';
 import 'core/diagnostics/local_diagnostics.dart';
 import 'core/monetization/purchases.dart';
 import 'features/tracking/store.dart';
@@ -37,6 +39,45 @@ final revision = NotifierProvider<Revision, int>(Revision.new);
 final theme = NotifierProvider<Appearance, ThemeMode>(Appearance.new);
 final initialTheme = Provider((_) => ThemeMode.system);
 final diagnosticsProvider = Provider<LocalDiagnostics?>((_) => null);
+final regionalPreferences = FutureProvider((ref) async {
+  ref.watch(revision);
+  final store = ref.watch(storeProvider);
+  return (
+    time: await store.preference('time_format'),
+    date: await store.preference('date_format'),
+  );
+});
+
+class RegionalDates extends InheritedWidget {
+  const RegionalDates({
+    super.key,
+    required this.dateStyle,
+    required super.child,
+  });
+  final String? dateStyle;
+
+  static DateFormat format(BuildContext context) => switch (context
+      .dependOnInheritedWidgetOfExactType<RegionalDates>()
+      ?.dateStyle) {
+    'iso' => DateFormat('yyyy-MM-dd'),
+    'day_first' => DateFormat('dd MMM yyyy'),
+    _ => DateFormat.yMMMd(),
+  };
+
+  @override
+  bool updateShouldNotify(RegionalDates oldWidget) =>
+      dateStyle != oldWidget.dateStyle;
+}
+
+String shiftTime(BuildContext context, DateTime time) {
+  final localizations = MaterialLocalizations.of(context);
+  final label = localizations.formatTimeOfDay(
+    TimeOfDay.fromDateTime(time),
+    alwaysUse24HourFormat: MediaQuery.alwaysUse24HourFormatOf(context),
+  );
+  return '${RegionalDates.format(context).format(time)} · $label';
+}
+
 final selectedJob = NotifierProvider<SelectedJob, int?>(SelectedJob.new);
 
 class SelectedJob extends Notifier<int?> {
@@ -225,6 +266,7 @@ class _WorkAppState extends ConsumerState<WorkApp> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) => MaterialApp.router(
     title: 'Work Hours Tracker',
+    debugShowCheckedModeBanner: false,
     themeMode: ref.watch(theme),
     theme: ThemeData(
       colorSchemeSeed: const Color(0xff076d65),
@@ -236,6 +278,22 @@ class _WorkAppState extends ConsumerState<WorkApp> with WidgetsBindingObserver {
       brightness: Brightness.dark,
     ),
     routerConfig: router,
+    builder: (context, child) {
+      final region = ref.watch(regionalPreferences).value;
+      final media = MediaQuery.of(context);
+      final use24 = switch (region?.time) {
+        '12' => false,
+        '24' => true,
+        _ => media.alwaysUse24HourFormat,
+      };
+      return MediaQuery(
+        data: media.copyWith(alwaysUse24HourFormat: use24),
+        child: RegionalDates(
+          dateStyle: region?.date,
+          child: child ?? const SizedBox.shrink(),
+        ),
+      );
+    },
   );
 }
 
@@ -255,7 +313,7 @@ class Frame extends StatelessWidget {
         child: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 760),
-            child: child,
+            child: Material(type: MaterialType.transparency, child: child),
           ),
         ),
       ),
@@ -290,9 +348,11 @@ Future<bool> perform(
   WidgetRef ref,
   Future<void> Function(WorkStore) action,
 ) async {
+  final store = ref.read(storeProvider);
+  final changes = ref.read(revision.notifier);
   try {
-    await action(ref.read(storeProvider));
-    ref.read(revision.notifier).refresh();
+    await action(store);
+    changes.refresh();
     return true;
   } on StateError catch (error) {
     if (context.mounted) {
