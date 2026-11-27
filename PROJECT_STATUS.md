@@ -30,3 +30,10 @@
 The approved APP-001 reference was unavailable. APP-002 changes are in this dedicated local repository. The connected GitHub account returned a 404 for the proposed repository and has no repository-creation capability. Provision the dedicated private remote through authorized GitHub access.
 
 Run the local checks in README.md before modifying an artifact. The verified APK and checksums are in docs/RELEASE_REPORT.md. Use docs/RELEASE_CHECKLIST.md for the formal release gates. The browser was opened to Play Console and AdMob for founder authentication. The support email is support@englishbd.com. No scoped authenticated Console role, production ad identifiers, billing settings, signed upload credentials or public privacy URL have been verified.
+
+
+## Google Play Console checkpoint
+
+Created the APP-002 draft in EnglishBD’s organization account and saved the en-US listing, its icon and feature graphic, eight phone screenshots, and four tablet screenshots in each of two tablet groups. Saved Productivity, support contact, ads, Advertising ID, sign-in details, audience (18+), government, financial and health declarations. Play completed the content rating questionnaire. The Data safety draft is filled and awaiting the app-specific public privacy-policy URL.
+
+Play accepted ads-enabled build 2 in the Internal Testing draft. The track remains inactive with no testers selected. Play did not confirm a rollout after the publish action. No public submission was made.

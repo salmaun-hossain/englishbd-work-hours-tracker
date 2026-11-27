@@ -70,6 +70,15 @@
     "manifestAndAdUnitsVerified": true,
     "offlineEmulatorSmokeTest": "PASSED",
     "liveServingVerified": false,
-    "playUploadStatus": "NOT_UPLOADED"
+    "playUploadStatus": "UPLOADED_INTERNAL_DRAFT"
+  },
+  "playConsole": {
+    "appId": "4973625911880424988",
+    "dashboard": "https://play.google.com/console/u/0/developers/7289054125272371933/app/4973625911880424988/app-dashboard",
+    "defaultListing": "SAVED_AWAITING_REVIEW",
+    "internalTesting": "DRAFT_PENDING_TESTERS",
+    "contentRating": "QUESTIONNAIRE_COMPLETED",
+    "dataSafety": "DRAFT_PENDING_PRIVACY_POLICY_URL",
+    "publicRelease": "NOT_SUBMITTED"
   }
 }
