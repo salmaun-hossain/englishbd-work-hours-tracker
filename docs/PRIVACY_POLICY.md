@@ -1,8 +1,8 @@
 # Work Hours Tracker privacy policy
 
-**App:** Work Hours Tracker  
-**Publisher:** EnglishBD  
-**Contact:** support@englishbd.com  
+**App:** Work Hours Tracker
+**Publisher:** EnglishBD
+**Contact:** support@englishbd.com
 **Applies to:** Android app `com.englishbd.workhourstracker`, version 1.0.0 build 2
 
 ## Work records
