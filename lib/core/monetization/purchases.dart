@@ -31,7 +31,8 @@ class Purchases extends ChangeNotifier {
 
   static bool get enabled {
     final endpoint = Uri.tryParse(verificationUrl);
-    return !kIsWeb &&
+    return !const bool.fromEnvironment('WHT_INTERNAL_TESTING') &&
+        !kIsWeb &&
         defaultTargetPlatform == TargetPlatform.android &&
         endpoint != null &&
         endpoint.scheme == 'https' &&

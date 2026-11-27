@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+unset WHT_INTERNAL_TESTING
 
 cd "$(dirname "$0")/.."
 required=(

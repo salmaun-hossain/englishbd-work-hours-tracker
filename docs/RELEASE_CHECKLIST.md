@@ -21,7 +21,7 @@
 | 17 Security | BLOCKED | Dependency scan and debug checks complete. Production independent review pending. |
 | 18 Privacy | BLOCKED | Support contact supplied. Public policy URL and final Data Safety pending. |
 | 19 Assets | PASSED | Icon, feature graphic and 12 actual captures checked locally against Play dimensions and PNG format |
-| 20 Signing | BLOCKED | Upload-key material and verified release AAB pending |
+| 20 Signing | BLOCKED | Local internal-test upload key and signed AAB prepared. Registered Console certificate and production bundle pending. |
 | 21 Testing | BLOCKED | Account-specific track and tester scope pending |
 | 22 Eligibility | BLOCKED | Account-specific Console eligibility pending |
 | 23 Authorization | BLOCKED | Account named. Authenticated roles unverified. |

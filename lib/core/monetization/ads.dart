@@ -10,7 +10,9 @@ class WorkAds {
   static const productionUnit = String.fromEnvironment('WHT_REWARDED_AD_UNIT');
   static const testUnit = 'ca-app-pub-3940256099942544/5224354917';
   static bool get _android =>
-      !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
+      !const bool.fromEnvironment('WHT_INTERNAL_TESTING') &&
+      !kIsWeb &&
+      defaultTargetPlatform == TargetPlatform.android;
 
   static bool _configured(String unit) =>
       RegExp(r'^ca-app-pub-[0-9]{16}/[0-9]{10}$').hasMatch(unit) &&

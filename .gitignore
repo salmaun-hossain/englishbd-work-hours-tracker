@@ -5,6 +5,8 @@ build/
 android/local.properties
 android/key.properties
 *.jks
+*.p12
+*.pfx
 *.keystore
 .env*
 

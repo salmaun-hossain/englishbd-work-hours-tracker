@@ -4,6 +4,7 @@ plugins {
 }
 
 val sampleAdsAppId = "ca-app-pub-3940256099942544~3347511713"
+val internalTesting = providers.environmentVariable("WHT_INTERNAL_TESTING").orNull == "true"
 val releaseAdsAppId = providers.environmentVariable("WHT_ADMOB_APP_ID").orNull
 val uploadFile = providers.environmentVariable("WHT_UPLOAD_KEYSTORE").orNull
 val uploadAlias = providers.environmentVariable("WHT_UPLOAD_KEY_ALIAS").orNull
@@ -28,6 +29,7 @@ android {
         versionCode = flutter.versionCode
         versionName = flutter.versionName
         manifestPlaceholders["admobAppId"] = sampleAdsAppId
+        manifestPlaceholders["admobAutoInit"] = "true"
     }
 
     signingConfigs {
@@ -45,6 +47,7 @@ android {
         release {
             isDebuggable = false
             manifestPlaceholders["admobAppId"] = releaseAdsAppId ?: sampleAdsAppId
+            manifestPlaceholders["admobAutoInit"] = (!internalTesting).toString()
             if (hasSigning) signingConfig = signingConfigs.getByName("upload")
         }
     }
@@ -55,8 +58,8 @@ gradle.taskGraph.whenReady {
         require(hasSigning && file(requireNotNull(uploadFile)).isFile) {
             "Configure the APP-002 upload keystore and signing environment."
         }
-        require(releaseAdsAppId != null && releaseAdsAppId != sampleAdsAppId &&
-            Regex("ca-app-pub-[0-9]{16}~[0-9]{10}").matches(releaseAdsAppId)) {
+        require(internalTesting || (releaseAdsAppId != null && releaseAdsAppId != sampleAdsAppId &&
+            Regex("ca-app-pub-[0-9]{16}~[0-9]{10}").matches(releaseAdsAppId))) {
             "Configure a verified APP-002 production AdMob app ID."
         }
     }

@@ -21,7 +21,7 @@
 | WHT-15 | PARTIAL | On-device opt-in diagnostics, draft privacy and Data Safety, dependency scans. Public policy and independent review pending. |
 | WHT-16 | PARTIAL | 16 Flutter, 6 backend and 2 Android integration tests passed. Android offline, force-stop, reboot, timezone, native backup, offline test-ad failure and a successful Google test-ad CSV export were also exercised. Independent and physical-device QA remain pending. |
 | WHT-17 | ASSETS PREPARED | Store icon, launcher, feature graphic, eight phone screenshots, four tablet screenshots and listing draft. |
-| WHT-18 | BLOCKED | Debug APK inspected and verified. Production upload key, signed AAB and verified Console scope pending. |
+| WHT-18 | BLOCKED | Signed internal AAB and upload pack are available under build/play-upload. Production configuration and authenticated Console/key validation pending. |
 | WHT-19 | BLOCKED | Internal/closed tracks and production eligibility need an authenticated publisher. |
 | WHT-20 | BLOCKED | Submission, review, public install and production monetization verification pending. |
 
