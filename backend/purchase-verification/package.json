@@ -1,0 +1,8 @@
+{
+  "name": "englishbd-wht-purchase-verification",
+  "private": true,
+  "type": "module",
+  "scripts": {"start": "node server.mjs", "test": "node --test"},
+  "engines": {"node": ">=22"},
+  "dependencies": {"google-auth-library": "^10.5.0"}
+}

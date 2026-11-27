@@ -1,0 +1,5 @@
+# APP-002 purchase verification
+
+Run `npm ci` and `npm test` with Node 22 or newer. Deploy only to a confirmed APP-002 HTTPS endpoint. Configure managed Google Application Default Credentials with Android Publisher access restricted to the APP-002 package. Set `WHT_SIGNING_PKCS8_BASE64` to base64-encoded Ed25519 PKCS#8 PEM via the hosting secret store. Pass the raw 32-byte Ed25519 public key as base64url via Flutter's `WHT_GRANT_PUBLIC_KEY` define and the complete endpoint via `WHT_VERIFY_URL`.
+
+The endpoint checks the actual Play purchase, acknowledges a purchased non-consumable through Google, and signs a 30-day app-installation-bound grant. A revoked token removes premium during reconciliation. Refresh outages preserve an unexpired grant. Device restore requires Google Play. Configure endpoint rate limits and redact request bodies in access logs. Validate Play response formats, retries, concurrent acknowledgement, active offers, period expiry, device reinstalls, and revocations with authorized license testers before deployment.
